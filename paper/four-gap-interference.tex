@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.88in,right=.88in,top=.76in,bottom=.79in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\definecolor{ink}{HTML}{204B66}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={From double-slit fringes to a four-delay test of force correlations},pdfauthor={Tom Maciejewski}}
+\graphicspath{{../research/double-slit/}{research/double-slit/}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries From double-slit fringes to a four-delay\\[2pt]
+test of force correlations\par}
+\vspace{6pt}
+{\large Tom Maciejewski\par}
+{\small 5 December 2026}
+\end{center}
+
+\noindent\textbf{Abstract.}
+A double-slit screen records arrival positions. To probe a fluctuating force, we consider a matter-wave interferometer that separates the arms twice, varies the delay between separations, and reverses their ordering in the second interval. For stationary Gaussian dephasing with a positive mixture of exponential force covariances, we derive necessary and sufficient conditions on three successive differences of the log contrast ratio. With an unknown constant relative gain, four equally spaced delays suffice to distinguish one active rate from a mixture within this class, while three equally spaced delays cannot. Static noise drops out, and zero differences carry no evidence of an active rate. The normalized population determinant equals the variance of the filtered decay factors. For a positive decreasing difference triple we give the exact calibration error needed to reproduce it with a single rate. In a simulated single-rate experiment, a 0.005 alternating log-gain error raised the false-rejection frequency of a nominal 5\% test to 46.9\%. We give a conservative finite-count test that incorporates a calibrated drift bound. An explicit oscillatory force agrees with a single exponential at every delay on one grid and reverses the correlation contribution halfway between samples. An exploratory reanalysis of a published electron image uses arrival positions only. All four-delay counting results are simulations.
+
+\section*{1.\quad What the screen determines}
+Bach and colleagues recorded single-electron arrivals behind two nanofabricated slits and separately varied transmission through each aperture \cite{bach}. The normalized histogram estimates a marginal distribution at the screen. A claim about the aperture traversed by an individual electron requires a joint model for the aperture and the arrival.
+
+\textbf{A constructive counterexample.}
+Let $F_0$ be a transverse position distribution supported on the two disjoint openings, and let $F_T$ be any measured screen distribution. For $U$ uniform on $(0,1)$, set $X_0=F_0^{-1}(U)$ and $X_T=F_T^{-1}(U)$ using generalized quantiles. Each initial position belongs to one opening almost surely, and $\Pr(X_T\le x)=\Pr(U\le F_T(x))=F_T(x)$. Continuous paths between these endpoints are given, for example, by
+\begin{equation}
+ X_t=(1-s(t))X_0+s(t)X_T,\qquad s(0)=0,\quad s(T)=1 .
+\end{equation}
+Any continuous increasing $s$ suffices. The aperture assignment itself can also change. Replace $U$ in $X_T$ by $(U+\delta)\bmod 1$ while retaining the original $X_0$. The screen distribution is identical for every $\delta$. With equally populated slits, $\delta=1/2$ exchanges the slit assigned to each half of the screen quantiles. These are kinematic constructions fitted to the same endpoint. A dynamical model must predict outcomes when the aperture or detector changes. Appendix A illustrates what the spatial marginal can measure using a published electron image.
+
+Bohm's pilot-wave law supplies one such dynamics \cite{bohm}. With a scalar Schrödinger wave in the absence of a vector potential, $\dot X=j/|\psi|^2$ and $j=(\hbar/m)\operatorname{Im}(\psi^*\nabla\psi)$. Probability conservation transports an initial density $|\psi|^2$ to the Born density at later times. When both apertures transmit, the wave samples both and the particle occupies one position. An ideal path marker multiplies the cross term by the overlap of its two record states. Orthogonal records eliminate the cross term in the unconditioned screen distribution \cite{durr}.
+
+\newpage
+\section*{2.\quad Two intervals isolate a force correlation}
+Suppose a classical, zero-mean, stationary Gaussian force acts along the separation of two narrow wave packets. Write $K(s)=\E[F(t)F(t+s)]/\hbar^2$. For prescribed signed separation $x(t)$, the relative phase is $\Phi=\hbar^{-1}\int x(t)F(t)\,\dd t$. This is a phase approximation to the potential $-xF(t)$, appropriate when deflections and imperfect packet closure can be calibrated. The Gaussian characteristic function gives $|\E \ee^{i\Phi}|=\exp[-\Var(\Phi)/2]$. Every realization also defines an ordinary quantum Hamiltonian. Averaging those realizations gives identical measurement probabilities in an experiment assigned the same force distribution, irrespective of whether the force is called intrinsic or environmental.
+
+Let $f(u)\ge0$, $0\le u\le a$, and $k(v)\ge0$, $0\le v\le b$, specify two fixed separation profiles, each integrable and nonzero on a set of positive length. The second starts at time $a+g$, after a gap $g\ge0$ during which the packets have zero separation along the force. Its sign $\sigma=\pm1$ is set by which internal-state label occupies the positive spatial arm. Labels must stay coherent while the packets coincide. Define $\Phi_1,\Phi_2$ as the phases for the two positive profiles. Allow positive gains $c_\sigma$ with delay-independent ratio and a positive common factor $B(g)$. Phase jitter belongs in $B(g)$ only when its attenuation is the same for both signs. The population visibility model is
+\begin{equation}\label{eq:visibility}
+ V_\sigma(g)=c_\sigma B(g)
+       \exp[-\tfrac12\Var(\Phi_1+\sigma\Phi_2)].
+\end{equation}
+
+\noindent\textbf{Proposition 1.} The log ratio $\ell(g)=\log[V_-(g)/V_+(g)]$ satisfies
+\begin{equation}
+\ell(g)=\beta+2\int_0^a\!\!\int_0^b f(u)k(v)K(a-u+g+v)\,\dd v\,\dd u,
+\quad \beta=\log(c_-/c_+).
+\label{eq:ratio}
+\end{equation}
+\emph{Proof.} Expand both phase variances. Their one-window terms and the common loss cancel. The difference of variances is $4\Cov(\Phi_1,\Phi_2)$, giving Eq.~\eqref{eq:ratio}. \hfill$\square$
+
+Consider the physically restricted class
+\begin{equation}
+ K(s)=\int_{[0,\infty)}\ee^{-r|s|}\,\mu(\dd r),\qquad 0\le\mu,\quad \mu([0,\infty))<\infty .
+\label{eq:kernel}
+\end{equation}
+An independent sum of stationary Ornstein--Uhlenbeck forces realizes any finite positive sum with $r>0$. A Gaussian force constant within a realization contributes at $r=0$. Substitution into Eq.~\eqref{eq:ratio} and nonnegative integration give
+\begin{align}
+ \ell(g)&=\beta+\int A(r)\ee^{-rg}\,\mu(\dd r),\label{eq:filtered}\\[-2pt]
+ A(r)&=2\left[\int_0^a f(u)\ee^{-r(a-u)}\,\dd u\right]
+           \left[\int_0^b k(v)\ee^{-rv}\,\dd v\right]>0 .
+\label{eq:A}
+\end{align}
+Unequal durations, smooth ramps and unequal peak separations are allowed. Their shapes set the amplitude of each rate. Positivity prevents a finite rate from disappearing in either window. Oscillatory covariances and sign-changing profiles lie outside this inference.
+
+Two-interval phase sums and differences occur in qubit noise spectroscopy \cite{fink}. Controlled dephasing measurements reconstruct correlations \cite{young}, and separated sensing periods have been implemented in spin systems \cite{laraoui}. The calculation below connects that established measurement principle to a truncated moment constraint \cite{hausdorff} on four spatial-interferometer contrast ratios.
+
+\textbf{A numerical target for the arm swap.} For two adjacent rectangular intervals of length $T/2$ and separation magnitude $d$, take $K(s)=(\kappa/\tau)\ee^{-|s|/\tau}$. Dividing out calibrated gains gives retained contrasts $\eta_\pm=\exp[-\kappa d^2 H_\pm]$. Integration of the self and cross terms yields
+\begin{equation*}
+ H_+=T-\tau(1-\ee^{-T/\tau}),\qquad
+ H_-=H_+-2\tau(1-\ee^{-T/(2\tau)})^2.
+\end{equation*}
+At $\tau=T$, $\eta_+=0.90$ therefore implies $\eta_-=0.90^{H_-/H_+}=0.98346$. Conditioning on the first contrast fixes the force strength. This example gives an experimental target for a specified memory time.
+
+\newpage
+\section*{3.\quad A sharp test at four delays}
+\enlargethispage{1.25\baselineskip}
+Use delays $g_j=g_0+jh$, $j=0,1,2,3$, with $h>0$. Define the successive log-ratio differences and their determinant by
+\begin{equation}
+ m_j=\ell(g_j)-\ell(g_{j+1})\quad(j=0,1,2),\qquad
+ D=m_0m_2-m_1^2 .
+\end{equation}
+
+\noindent\textbf{Theorem 2.} Suppose at least one positive finite rate contributes. The three differences are compatible with Eqs.~\eqref{eq:visibility}--\eqref{eq:A} if and only if
+\begin{equation}
+ m_0>0,\qquad 0<R<1,\qquad R^2\le S<R,\qquad
+ R=m_1/m_0,\quad S=m_2/m_0 .
+\label{eq:cone}
+\end{equation}
+Within this class $D=0$ exactly when the positive-rate measure is concentrated at one rate. A strict inequality $D>0$ requires more than one active rate. Every compatible triple is realized by at most two positive rates. These statements concern the differences. Absolute contrast levels can impose additional constraints. If no positive finite rate contributes, all three differences vanish. Several physical sources with the same rate also give a single active rate.
+
+\emph{Proof.} Map each positive rate to $q=\ee^{-rh}\in(0,1)$. Weight $\mu(\dd r)$ by $A(r)\ee^{-rg_0}(1-q)$ and push it forward to a measure $\nu$ on $(0,1)$. Then $m_j=\int q^j\,\nu(\dd q)$. The unknown offset and the entire static component vanish. With $P=\nu/m_0$, $R=\E_P q$, $S=\E_P q^2$, and
+\begin{equation}
+ \boxed{\ \frac{D}{m_0^2}=\Var_P(q)\ }\!.
+\label{eq:variance}
+\end{equation}
+The strict bounds follow from $0<q^2<q<1$. Zero variance means one node almost surely. Since Eq.~\eqref{eq:A} is strictly positive and the map is injective on positive rates, this is equivalent to one active rate.
+
+For the converse put $v=S-R^2$. If $v=0$, place mass $m_0$ at $q=R$. For $v>0$, the upper bound $v<R(1-R)$ permits the choice
+\begin{equation}
+ 0<x<R-\frac{v}{1-R},\qquad y=R+\frac{v}{R-x},\qquad
+ p=\frac{y-R}{y-x}.
+\end{equation}
+Then $0<x<R<y<1$. Probabilities $p,1-p$ at $x,y$ have mean $R$ and variance $(R-x)(y-R)=v$. Multiply by $m_0$ and divide each node mass by its positive window weight $A(r)\ee^{-rg_0}(1-q)$ to recover a finite positive $\mu$. Any offset $\beta$ is realized with $B=1$, $c_+=\ee^{-\max(\beta,0)}$ and $c_-=\ee^{\min(\beta,0)}$. Both gains are at most one. \hfill$\square$
+
+\textbf{Minimality.} Three equally spaced delays supply only $m_0,m_1$. Any compatible pair has $q=m_1/m_0\in(0,1)$, so a single atom of mass $m_0$ at $q$ reproduces it. Four equally spaced delays are therefore minimal on this grid for separating one rate from a mixture with an unknown offset. The one-rate equality is the rank-one Hankel condition familiar from exponential fitting \cite{potts}. Here the variance identity also supplies the sign and the equality case for a continuous positive spectrum. Under one rate, $\tau=-h/\log R$. If all three differences vanish, static noise, common loss, and a force with zero inter-window covariance are invisible to this statistic. Four delays generally leave individual rates in a mixture undetermined. Models outside the assumed covariance class can mimic exact equality.
+
+\textbf{A lower bound on the spread.} Averaging $(q-q_{\min})(q_{\max}-q)\ge0$ over the active support gives the Bhatia--Davis bound $\Var_P(q)\le(R-q_{\min})(q_{\max}-R)\le(q_{\max}-q_{\min})^2/4$ \cite{bhatia}. Thus $q_{\max}-q_{\min}\ge2\sqrt{D}/m_0$. Equal weights at two nodes attain the bound.
+
+\textbf{A physical counterexample outside the class.} A sinusoidal force with independent equal-variance Gaussian sine and cosine quadratures is stationary and Gaussian, with $K(s)\propto\cos(\omega s)$. For two rectangular windows of length $h$, Eq.~\eqref{eq:ratio} gives $\ell(g)-\beta=C\cos[\omega(g+h)]$, $C>0$ for the frequency below. Choose $g_0=2h$ and $\omega h=\pi/6$. All three differences are positive and decreasing, yet
+\begin{equation*}
+ (m_0,m_1,m_2)=\tfrac C2(1,\sqrt3-1,2-\sqrt3),\qquad
+ D=\tfrac{C^2}{4}(\sqrt3-2)<0 .
+\end{equation*}
+This supplies a calibrated negative control. A monotone decrease alone would miss the discrepancy.
+
+\newpage
+\section*{4.\quad Sensitivity to particle counts and contrast drift}
+For a design calculation take two rectangular windows of duration $h$, let $g_0=0$, and use $h$ and a constant separation as the time and length units. Write $q_i=\exp(-r_i h)$ and $w_i$ for the corresponding mass in $\nu$. The one-rate design has $(q,w)=(0.5,0.4)$. The two-rate design assigns $w=0.2$ to each of $q=0.2$ and $0.8$. These give precisely the same first two differences, $0.4$ and $0.2$. The fourth measurement gives $m_2=0.100$ and $0.136$, respectively. The predicted determinants are zero and 0.0144.
+
+To compute absolute contrasts, each component has log-ratio amplitude $A_i=w_i/(1-q_i)$ and common self-dephasing exponent $A_i[-\log q_i-1+q_i]/(1-q_i)^2$. These expressions follow by integrating Eq.~\eqref{eq:visibility} over rectangular windows. We used $(c_+,c_-)=(0.90,0.86)$ and common factors $(1,0.98,0.96,0.94)$ at the four gaps. Conditional on balanced ports and a known fringe phase, pool the two opposite fringe extrema by complementing the outcome at the negative extremum. Then $X_{\sigma j}\sim\mathrm{Binomial}(N,(1+V_{\sigma j})/2)$, where $N$ counts particles across the two extrema for one sign and gap. Use $\widehat V=2X/N-1$. Each setting in this example is far from zero contrast.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{gap-signature.pdf}\\[-1pt]
+\end{center}
+\noindent{\small\textbf{Figure 1.} Left, the curves coincide at the first three sampled delays after removal of their offsets. Right, the determinant over 20,000 simulated experiments per design, with $10^6$ independent particles at each of eight settings.}
+
+For independent settings the delta method gives $\Var(\log\widehat V)\simeq (V^{-2}-1)/N$. The gradient of $D$ with respect to the four $\ell_j$ is $(m_2,-m_2-2m_1,m_0+2m_1,-m_0)$. The design standard errors are 0.00289 and 0.00452. With zero residual drift the one-sided rule $\widehat D/\widehat{\rm SE}>1.645$ rejected in 4.86\% of the single-rate simulations and 93.50\% of the two-rate simulations. Each mock experiment used eight million independent trials.
+
+\textbf{Failure under drift.} Write $b_j$ for an uncorrected log-gain imbalance at gap $j$. It changes $m_j$ by $b_j-b_{j+1}$. Take $b_j=0.005$ at the first and third gaps and zero elsewhere. The true one-rate example now appears as $(0.405,0.195,0.105)$ with $D=0.0045$. Keeping $N=10^6$ per setting, the same rule falsely rejected in 46,900 of 100,000 simulations. With the opposite gain change the two-rate rejection frequency fell to 68.847\%. A bound on drift matters even when the phase is known and the counts are binomial.
+
+\newpage
+\section*{5.\quad How much drift can imitate a single rate?}
+Let $a,b,c$ denote the three population differences in this section. A calibration run provides a bound $\epsilon$ on the magnitude of each successive log-gain difference. A bound $|b_j|\le\eta$ on the individual log gains instead gives $\epsilon=2\eta$. Unknown errors in the same contrast enter adjacent measured differences with opposite signs.
+
+\noindent\textbf{Proposition 3.} For $a>b>c>0$, the smallest uniform adjustment of the three differences that makes them a one-rate sequence is
+\begin{equation}
+ \inf_{w>0,\ 0<q<1}\max_{j=0,1,2}|m_j-wq^j|
+     =\frac{|ac-b^2|}{a+2b+c},\qquad (m_0,m_1,m_2)=(a,b,c).
+\label{eq:drift}
+\end{equation}
+\emph{Proof.} Let $L=a+2b+c$, $e=(ac-b^2)/L$, $q_*=(b+c)/(a+b)$ and $w_*=(a+b)^2/L$. Direct substitution gives residuals $(e,-e,e)$, and $0<q_*<1$. For $e\ne0$, a strictly better geometric sequence would have to lie alternately above and below $w_*q_*^j$ at the three indices. The ratio $(w/w_*)(q/q_*)^j$ is monotone or constant. It cannot cross one twice. The case $e=0$ attains zero directly. \hfill$\square$
+
+Every allowed difference-error triple is attainable by some four log gains if the only restriction is $|b_j-b_{j+1}|\le\epsilon$. Imposing other restrictions on those gains can improve the margin. In the two-rate design Eq.~\eqref{eq:drift} gives $1/65=0.01538$ and $q_*=0.56$. A calibration allowance of this size makes these population differences compatible with one rate at arbitrarily large count.
+
+\textbf{A finite-count decision rule.} For the eight binomial success probabilities construct two-sided Clopper--Pearson intervals \cite{clopper}, each with total error probability $\alpha/8$. Convert them to visibility intervals using $V=2p-1$. If any lower bound reaches or falls below zero, report an inconclusive measurement. Otherwise use interval bounds for each $\log(V_-/V_+)$, subtract successive intervals, and enlarge each resulting interval by $\epsilon$ at both ends. Reject the zero-or-one-rate hypothesis only if the three enlarged intervals contain no common sequence $(w,wq,wq^2)$, with $w\ge0$ and $0\le q\le1$. Allowing both endpoint limits makes this test conservative.
+
+The union bound gives joint coverage at least $1-\alpha$ for the eight underlying probabilities. On that event, the actual moment triple remains inside the enlarged box if the calibration bound holds. A true null is therefore rejected with probability at most $\alpha$. No Gaussian approximation to $\widehat D$ enters this guarantee. The rectangular approximation can lose power because adjacent differences share a measured log ratio. For positive $w,q$ the feasibility check is linear in $(\log w,\log q)$ after taking logarithms of positive bounds. Zero boundaries are handled separately in the replay. If the calibration bound itself has failure probability $\gamma$, the total false-rejection bound is $\alpha+\gamma$.
+
+\newpage
+\section*{6.\quad Sensitivity and a limit of equally spaced sampling}
+Table~1 shows the cost of the finite-count guarantee for this example. The one-rate and two-rate simulations use the same gains and window geometry as Fig.~1. An adverse imbalance has alternating differences $+0.005,-0.005,+0.005$ for the one-rate case and the opposite signs for the two-rate case. Both signs remain physical. The analysis allows $\epsilon=0.005$ in every case, including the runs generated without drift.
+
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+&\multicolumn{2}{c}{One rate}&\multicolumn{2}{c}{Two rates}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Independent trials per setting & Ideal & Adverse & Ideal & Adverse\\ \midrule
+1 million & 0 & 0 & 0 & 0\\
+10 million & 0 & 0 & 3,084 & 6\\
+50 million & 0 & 0 & 5,000 & 4,576\\ \bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small\textbf{Table 1.} Rejections in 5,000 simulated experiments per cell at $\alpha=0.05$, with eight settings per experiment. Each null cell observed zero rejections. The finite-count coverage argument gives the general error guarantee.}
+
+At one million trials per setting the drift-aware rule had negligible sensitivity in this design. At fifty million it detected the drifted two-rate alternative in 91.52\% of simulations. These counts apply to independent Bernoulli trials within each setting. Many atoms can share the same phase error in one apparatus shot. Such atoms do not furnish independent repetitions of the phase noise. A clustered experiment needs a shot-level observation model and a separate coverage calculation.
+
+\textbf{An oscillatory covariance can look exactly exponential.}
+Take $K(s)=C\ee^{-r|s|}\cos(2\pi s/h)$, $C,r>0$. It is a stationary Gaussian covariance: two independent unit-variance stationary Ornstein--Uhlenbeck processes multiplied by cosine and sine of the same frequency, then added and scaled by $\sqrt C$, realize it. Use rectangular windows of equal duration $a<h/8$ and $g_0=0$. In Eq.~\eqref{eq:ratio} the lag at zero gap lies in $[0,2a]$, where the cosine is positive. Its filtered amplitude $A=\ell(0)-\beta$ is therefore strictly positive. Periodicity gives
+\begin{equation}
+ \ell(jh)-\beta=A\ee^{-rjh},\qquad
+ \ell((j+\tfrac12)h)-\beta=-A\ee^{-r(j+1/2)h}.
+\end{equation}
+Every point on the original grid matches a positive single-exponential covariance with an appropriate amplitude. One additional half-step observation breaks this particular ambiguity. Neither that extra observation nor the four-delay criterion identifies an unrestricted covariance from finitely many observations.
+
+\newpage
+\section*{7.\quad An experimental interpretation}
+A spin-dependent interferometer could close the packets in position and momentum, keep their labels coherent during the gap, and reopen with either spatial ordering. Full-loop Stern--Gerlach interferometry has demonstrated coherent splitting and closure \cite{margalit}. Magnetic or light shifts can accumulate while the packets overlap. A zero-separation sequence with the same pulses probes that background. An injected force with a measured correlation time calibrates the one-rate equality. Interleave the eight sign and gap settings in random order. Check position and momentum closure, relative phase, and separation profiles for each sign. Repeat the controls throughout the run to track changes in the apparatus. Rescaling both separations by $\alpha$ gives a further check. Linear force coupling predicts that all three $m_j$ scale by $\alpha^2$.
+
+To set the drift allowance, use held-out reference runs that reproduce the sign-dependent readout and pulse sequence. For a reference with known log-ratio differences, subtract the known values and bound all three residual differences simultaneously. Include the transfer uncertainty between control and science shots. Set $\epsilon$ to the largest absolute interval endpoint and allocate a failure probability $\gamma$ to the calibration. Use the science test at level $\alpha$ for a total error budget of $\alpha+\gamma$. If atoms share one realization of the phase in a shot, record the shot identity and establish coverage with a shot-level model before interpreting a rejection.
+
+Kovachy et al.\ measured 28\% contrast for rubidium packets separated by up to 0.54 m \cite{kovachy}. For independent per-atom noise with $K(s)=(\kappa/\tau)\exp(-|s|/\tau)$, the short-memory contrast factor tends to $\exp[-\kappa\int x^2\,\dd t]$. The approximate trajectory integral $0.8(0.54\,\mathrm m)^2(1.04\,\mathrm s)$ of Minář et al.\ \cite{minar} gives $\kappa\lesssim 5.2\,\mathrm{m}^{-2}\mathrm{s}^{-1}$ if other independent losses only reduce contrast. This rubidium ceiling uses the central measurement and has no assigned confidence level. Common shot-to-shot phase shifts can preserve single-shot contrast. Neither experiment measured $D$.
+
+\textbf{Conclusion.} An endpoint distribution admits definite-path descriptions. Four-delay interference adds an observable that an endpoint lacks. A significantly negative determinant would contradict the positive exponential-mixture model under its calibration assumptions. Under the same phase, stationarity, and calibration assumptions, a significantly positive determinant would reject a single active decay rate. A mixture of ordinary environmental forces can produce that signal. Independent characterization of forces would determine which physical mechanisms survive either outcome.
+
+\smallskip\noindent\textbf{Data and verification.}
+The companion archive contains the digitized coordinates, extraction recipe, simulation, figure sources, and editable manuscript. Lean 4 verifies the finite weighted-variance identity and the algebra of the two-node construction over commutative rings. The text gives the positive-measure and Gaussian arguments. Independent numerical quadrature checks the filter factorization for unequal smooth windows.
+
+\noindent\textbf{Contributions and AI assistance.}
+Tom Maciejewski posed the research question and requested independent model reviews and reproducible verification. OpenAI Codex assisted with derivations, software, manuscript drafting and revision. GPT-6.2 Astra, Gemini 4 Carbon and Kimi K3.1 Pro provided model-based critiques. The executable checks cover the identities and numerical results described above. No four-delay observations were collected.
+
+\newpage
+\section*{Appendix A.\quad An exploratory check on published electron spots}
+Bach et al.\ used 600 eV electrons, 50 nm wide slits, and a center spacing of 280 nm \cite{bach}. In the ideal far field, uniform rectangular slits give
+\begin{equation}
+ R(\theta)\ \propto\
+ \operatorname{sinc}^2(\pi a\theta/\lambda)
+ [1+\cos(2\pi d\theta/\lambda)],\qquad \operatorname{sinc}(z)=\sin(z)/z .
+\end{equation}
+Here $a$ is the slit width and $d$ the spacing. The relativistic de Broglie wavelength is 50.05 pm. The small-angle period is 0.1788 mrad. At its first ideal minimum, the incoherent sum of the two apertures retains 97.4\% of its own central rate. The apparatus magnified the image with an electrostatic lens. The pixel periods measured below therefore carry no independent angular calibration.
+
+We digitized Fig.~3(d) of the authors' preprint, a cumulative display labeled 1,004 electrons. Each displayed electron had already been localized and replaced by a spot. We used two disjoint horizontal bands, excluded lettering and boundaries, thresholded the grayscale JPEG at 80 on a 0--255 scale, and retained eight-connected components of area 6--50 pixels. Adjacent spots can merge. The sample consists of recognizable components of a published image, with the original detector coordinates unavailable in that figure.
+
+For each one-pixel bin, set $t=(x-450)/880$ and $u=2t$. The smooth model assigns mass proportional to $\exp(b_1u+b_2u^2)$. The fringe model multiplies this mass by $1+v\cos(2\pi n t+\phi)$, with $0\le v\le0.99$ and $3\le n\le8$ cycles across the crop. Each model is normalized over the same bins. We fit both by conditional multinomial likelihood in the upper band and fixed all shape parameters for the lower band.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{electron-profile.pdf}\\[-1pt]
+\end{center}
+\noindent{\small\textbf{Figure 2.} Components digitized from Bach et al.\ \cite{bach}. Lines show expected bin counts conditional on the total in each band. Fitting used single-pixel bins. The display groups 20 neighboring pixels.}
+
+The upper band's 325 components gave a 164.7-pixel period and modulation $v=0.440$. Across the lower band's 285 components the fringe shape gained 1.56 natural-log likelihood units over the smooth shape, or 0.0055 per spot. Repeating extraction and fitting at thresholds 55 and 110 gave gains of 0.47 and 2.82. A separate descriptive fit in the lower band gave a 166.2-pixel period and $v=0.277$. The period transferred better than the full shape. This exploratory split uses regions from the same exposure. The modest predictive gain and processing dependence preclude a precision test of the Born law. Equilibrium pilot-wave dynamics and the ordinary quantum calculation predict identical spatial probabilities throughout.
+
+\newpage
+\begin{thebibliography}{13}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{bach} R. Bach, D. Pope, S.-H. Liou and H. Batelaan, \doi{10.1088/1367-2630/15/3/033018}{Controlled double-slit electron diffraction}, New J. Phys. \textbf{15}, 033018 (2013). \href{https://arxiv.org/pdf/1210.6243}{Preprint, Fig.~3(d)}.
+\bibitem{bohm} D. Bohm, \doi{10.1103/PhysRev.85.166}{A suggested interpretation of the quantum theory in terms of “hidden” variables. I}, Phys. Rev. \textbf{85}, 166 (1952).
+\bibitem{durr} S. Dürr, T. Nonn and G. Rempe, \doi{10.1038/25653}{Origin of quantum-mechanical complementarity probed by a “which-way” experiment in an atom interferometer}, Nature \textbf{395}, 33 (1998).
+\bibitem{fink} T. Fink and H. Bluhm, \doi{10.1103/PhysRevLett.110.010403}{Noise spectroscopy using correlations of single-shot qubit readout}, Phys. Rev. Lett. \textbf{110}, 010403 (2013), Eq.~(2).
+\bibitem{young} K. C. Young and K. B. Whaley, \doi{10.1103/PhysRevA.86.012314}{Qubits as spectrometers of dephasing noise}, Phys. Rev. A \textbf{86}, 012314 (2012).
+\bibitem{laraoui} A. Laraoui et al., \doi{10.1038/ncomms2685}{High-resolution correlation spectroscopy of $^{13}$C spins near a nitrogen-vacancy centre in diamond}, Nat. Commun. \textbf{4}, 1651 (2013).
+\bibitem{hausdorff} F. Hausdorff, \doi{10.1007/BF01378337}{Summationsmethoden und Momentfolgen. I}, Math. Z. \textbf{9}, 74--109 (1921).
+\bibitem{potts} D. Potts and M. Tasche, \doi{10.1016/j.laa.2012.10.036}{Parameter estimation for nonincreasing exponential sums by Prony-like methods}, Linear Algebra Appl. \textbf{439}, 1024--1039 (2013).
+\bibitem{bhatia} R. Bhatia and C. Davis, \doi{10.1080/00029890.2000.12005203}{A better bound on the variance}, Amer. Math. Monthly \textbf{107}, 353--357 (2000).
+\bibitem{clopper} C. J. Clopper and E. S. Pearson, \doi{10.1093/biomet/26.4.404}{The use of confidence or fiducial limits illustrated in the case of the binomial}, Biometrika \textbf{26}, 404--413 (1934).
+\bibitem{margalit} Y. Margalit et al., \doi{10.1126/sciadv.abg2879}{Realization of a complete Stern-Gerlach interferometer: Toward a test of quantum gravity}, Sci. Adv. \textbf{7}, eabg2879 (2021).
+\bibitem{kovachy} T. Kovachy et al., \doi{10.1038/nature16155}{Quantum superposition at the half-metre scale}, Nature \textbf{528}, 530 (2015).
+\bibitem{minar} J. Minář, P. Sekatski and N. Sangouard, \doi{10.1103/PhysRevA.94.062111}{Bounding quantum-gravity-inspired decoherence using atom interferometry}, Phys. Rev. A \textbf{94}, 062111 (2016).
+\end{thebibliography}
+\end{document}
