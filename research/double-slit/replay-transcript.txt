@@ -1,0 +1,119 @@
+Four-Delay Interference — Commit-Linked Clean-Room Replay Transcript (v2)
+==========================================================================
+Recorded UTC        : 2026-12-06T16:33:18Z
+Repository          : https://github.com/tommac/four-delay-interference
+Replayed code commit: 5c22b5ae5ad876f0508d952d81f6b9e3e330c76a
+Prior v1 commit     : 47b3f7b3b1ce22d8ab3917b2718b2aba4a6aad4b
+Declared tier       : TCB-2 (Reproducible Compute)
+Note                : Commit 5c22b5ae5ad8 contains all 13 code/data/manuscript files
+                      whose SHA-256 digests are listed below; the child HEAD commit
+                      adds only this transcript file to avoid git-hash self-reference.
+
+Software Environment
+--------------------------------------------------------------------------
+OS / Platform       : macOS-26.7.3-arm64-arm-64bit
+Python              : 3.9.6
+NumPy               : 2.0.2
+SciPy               : 1.13.1
+Matplotlib          : 3.9.4
+Pillow              : 11.3.0
+Lean                : Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Tectonic            : Tectonic 0.16.9
+Poppler pdfimages   : pdfimages version 26.03.0
+
+Input File SHA-256 Digests at Commit 5c22b5ae5ad8
+--------------------------------------------------------------------------
+d3c263500909b866734e0e305d1fc50015a33001838ea3840678cc8fbe110e6e  README.md
+8ce1fde34bdb35cd6c762c6948bca0fc2cef4f14aea8cbbd3ca34be7fc23973d  paper/four-gap-interference.bib
+4b9a7dc2fed5c87625c4565c85df3bddd5bf1e97725bd3e51de68a77751467d7  paper/four-gap-interference.tex
+a8c264366187ea3d2492589c8e6ad6a9d2fa51bd45d5bc8a825960386a300ae1  research/double-slit/FourGap.lean
+64233cf2db0b73099e45e92076af9578dff95404d281a22526782f458efaf0fd  research/double-slit/bach-3d-centers.csv
+72172cd19dab0cd9b338855f77fb5f9fd1b3b880745c40d9c4182887ae64e1e3  research/double-slit/check_model.py
+3cf2294a6e957de0756a7042a917109dbb2ed054b670abbb9aed3550bd704908  research/double-slit/digitize_bach.py
+d05349d0d779a1f6bab9ad1aaf1f02e8addc3d0b0f995a5a2b2b146efccff8c6  research/double-slit/drift_inference.py
+15feb34a4c7313e4a6a1a040cc5ae26a1f9d6242c7ab49e85841eabb222cdc26  research/double-slit/electron-profile.pdf
+a5fb7ad35ce347df184af2e54c6f70b1df2782501be7d49f7ae80c0552df796c  research/double-slit/gap-signature.pdf
+1fc046ff0f32a19982042f184aa36ed00e65a3017691ef72451a1c90091c9e51  research/double-slit/reproduce_paper.py
+0f3f497e5e866b676a2cf750a2eca30a50b34f8e22b26e6768a17cdd619845c0  research/double-slit/review-notes.md
+30158b3a8f8251d19d3f61bff2bfea7aa954466fc4b637304f63fc08ec1048f2  research/double-slit/verify.py
+
+Clean-Room Command Transcript (exported via git archive)
+--------------------------------------------------------------------------
+$ python3 -I -S research/double-slit/verify.py
+[exit 0]
+  Exact one-rate and two-rate designs, calibration margins 1/65 and 1/130, cone witness checks, and 361 converse constructions passed.
+  Direct arm-swap quadrature 0.983457, damped oscillator grid and half step, negative control, and published Bach incoherent ratio 0.9580 passed.
+  Coordinate hash and counts 325/285 passed; held-out log-score gain 1.564 nats.
+
+$ python3 research/double-slit/reproduce_paper.py
+[exit 0]
+  threshold  55: upper 292, lower 257, period 166.994 px, fitted modulation 0.4214, held-out gain 0.474 nats (0.0018 per spot)
+  threshold  80: upper 325, lower 285, period 164.716 px, fitted modulation 0.4404, held-out gain 1.564 nats (0.0055 per spot)
+  Lower-band refit, descriptive only: period 166.171 px, modulation 0.2775
+  threshold 110: upper 354, lower 311, period 164.891 px, fitted modulation 0.4912, held-out gain 2.824 nats (0.0091 per spot)
+  Sinusoidal control by direct integration: D / C^2 = -0.06698730
+  One rate: m=[0.4 0.2 0.1], D=0.000000, ideal SE=0.002885, median D=0.000008, empirical SD=0.002877, one-sided rejection=972/20000 (0.0486 +/- 0.0015)
+  Two rates: m=[0.4   0.2   0.136], D=0.014400, ideal SE=0.004516, median D=0.014439, empirical SD=0.004546, one-sided rejection=18700/20000 (0.9350 +/- 0.0017)
+
+$ python3 research/double-slit/check_model.py
+[exit 0]
+  Electron wavelength: 50.054 pm
+  Published slit geometry (62 nm / 272 nm) angular fringe spacing: 0.1840 mrad
+  First dark fringe: 0.0920 mrad from center
+  Added singles at that angle: 0.9580
+  Echo eta_- at memory = duration, given calibrated eta_+ = 90%: 98.3458%
+  Short-memory rubidium ceiling under stated assumptions: 5.247 m^-2 s^-1
+
+$ python3 research/double-slit/drift_inference.py
+[exit 0]
+  Box boundaries, LP/SOC cross-checks, and 100 independent distance optimizations passed.
+  Wald stress (V_- scaled at j=0,2): one biased, 46900/100000 (0.46900 +/- 0.00158); seed 2839432 reinitialized per design.
+  Wald stress (V_- scaled at j=0,2): two biased, 68847/100000 (0.68847 +/- 0.00146); seed 2839432 reinitialized per design.
+  Box rule: N=1000000 per setting, one ideal, central=retain, exclude_one_rate 0/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=1000000 per setting, one biased, central=retain, exclude_one_rate 0/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=1000000 per setting, two ideal, central=retain, exclude_one_rate 0/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=1000000 per setting, two biased, central=retain, exclude_one_rate 0/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=1000000 per setting, sinusoid ideal, central=outside_cone, exclude_one_rate 0/5000, outside_cone 4851/5000, abstained 0/5000 (MC SE 0.0024, seed 514237).
+  Box rule: N=1000000 per setting, sinusoid biased, central=retain, exclude_one_rate 0/5000, outside_cone 834/5000, abstained 0/5000 (MC SE 0.0053, seed 514237).
+  Box rule: N=10000000 per setting, one ideal, central=retain, exclude_one_rate 0/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=10000000 per setting, one biased, central=retain, exclude_one_rate 0/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=10000000 per setting, two ideal, central=exclude_one_rate, exclude_one_rate 3084/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0069, seed 514237).
+  Box rule: N=10000000 per setting, two biased, central=retain, exclude_one_rate 6/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0005, seed 514237).
+  Box rule: N=10000000 per setting, sinusoid ideal, central=outside_cone, exclude_one_rate 0/5000, outside_cone 5000/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=10000000 per setting, sinusoid biased, central=outside_cone, exclude_one_rate 0/5000, outside_cone 5000/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=50000000 per setting, one ideal, central=retain, exclude_one_rate 0/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=50000000 per setting, one biased, central=retain, exclude_one_rate 0/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=50000000 per setting, two ideal, central=exclude_one_rate, exclude_one_rate 5000/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=50000000 per setting, two biased, central=exclude_one_rate, exclude_one_rate 4576/5000, outside_cone 0/5000, abstained 0/5000 (MC SE 0.0039, seed 514237).
+  Box rule: N=50000000 per setting, sinusoid ideal, central=outside_cone, exclude_one_rate 0/5000, outside_cone 5000/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+  Box rule: N=50000000 per setting, sinusoid biased, central=outside_cone, exclude_one_rate 0/5000, outside_cone 5000/5000, abstained 0/5000 (MC SE 0.0000, seed 514237).
+
+$ lean +leanprover/lean4:v4.36.0 research/double-slit/FourGap.lean
+[exit 0]
+  'FourGap.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'FourGap.determinant_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'FourGap.two_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'FourGap.two_node_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ curl -sSfL https://arxiv.org/pdf/1210.6243 -o bach-preprint.pdf && python3 research/double-slit/digitize_bach.py bach-preprint.pdf
+[exit 0]
+  3ff2f5358b25586e10469081d9b0a6e07671cced9d3f3a5074e55f5f6c749c74  bach-preprint.pdf
+  64233cf2db0b73099e45e92076af9578dff95404d281a22526782f458efaf0fd  research/double-slit/bach-3d-centers.csv (matches archived CSV byte-for-byte)
+
+$ SOURCE_DATE_EPOCH=1796572800 tectonic -o output/pdf paper/four-gap-interference.tex
+[exit 0]
+  note: Running TeX ...
+  note: Rerunning TeX because "four-gap-interference.aux" changed ...
+  note: Running xdvipdfmx ...
+  note: Writing `output/pdf/four-gap-interference.pdf` (168.1162109375 KiB)
+  note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+
+Compiled PDF SHA-256: 896ae405cf115003501e851798aac3482d46a4481b8c5df7b7d8dd75b24ffc27  output/pdf/four-gap-interference.pdf
+
+Formal Declaration Mapping (research/double-slit/FourGap.lean)
+--------------------------------------------------------------------------
+1. FourGap.centered              -> Weighted centered-square identity in Theorem 2
+2. FourGap.determinant_variance  -> Finite-sum Hankel determinant = variance identity, Eq. (10)
+3. FourGap.two_rates             -> Two-component determinant D = w1*w2*(q1 - q2)^2, Secs. 3-4
+4. FourGap.two_node_construction -> Moment-matching ring algebra for two-node converse, Theorem 2
+All four declarations depend solely on [propext, Classical.choice, Quot.sound].
