@@ -40,11 +40,13 @@ def exposure_by_quadrature(duration, memory, swap):
 
 
 def main():
-    # Bach et al. 2013, figure 1 and experimental setup.
+    # Bach et al., New J. Phys. 15, 033018 (2013): published slit geometry
+    # (62 nm width, 272 nm center-to-center spacing; arXiv:1210.6243v1 listed
+    # nominal 50 nm and 280 nm, giving 0.1788 mrad and 0.9740).
     energy = 600 * elementary_charge
     wavelength = h * c / np.sqrt(energy * (energy + 2 * electron_mass * c**2))
-    width = 50e-9
-    separation = 280e-9
+    width = 62e-9
+    separation = 272e-9
     spacing = wavelength / separation
     angle = np.linspace(-0.75e-3, 0.75e-3, 2001)
     envelope = np.sinc(width * angle / wavelength)**2
@@ -73,6 +75,8 @@ def main():
     memory_ratio = np.logspace(-2, 1, 400)
     same, swapped = plateaus(1.0, memory_ratio)
     assert np.all((0 < swapped) & (swapped < same))
+    # Retained contrast eta_sigma = V_sigma(0) / (c_sigma * B(0)) after calibrating
+    # both the sign-specific readout gain c_sigma and zero-separation loss B(0).
     relative_visibility = 0.90
     echo_visibility = relative_visibility ** (swapped / same)
     same_at_one, swapped_at_one = plateaus(1.0, 1.0)
@@ -84,10 +88,10 @@ def main():
     ceiling = -np.log(0.28) / exposure
 
     print(f"Electron wavelength: {wavelength * 1e12:.3f} pm")
-    print(f"Angular fringe spacing: {spacing * 1e3:.4f} mrad")
+    print(f"Published slit geometry (62 nm / 272 nm) angular fringe spacing: {spacing * 1e3:.4f} mrad")
     print(f"First dark fringe: {spacing * 500:.4f} mrad from center")
     print(f"Added singles at that angle: {np.sinc(width / (2 * separation))**2:.4f}")
-    print(f"Echo at memory = duration, with 90% no-swap retention: {echo_at_one:.4%}")
+    print(f"Echo eta_- at memory = duration, given calibrated eta_+ = 90%: {echo_at_one:.4%}")
     print(f"Short-memory rubidium ceiling under stated assumptions: {ceiling:.3f} m^-2 s^-1")
 
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.8, 4.1), layout="constrained")
@@ -108,7 +112,7 @@ def main():
     bx.set(
         title="Proposed test with idealized arm paths",
         xlabel="Noise memory ÷ interferometer duration",
-        ylabel="Contrast retained (%)",
+        ylabel="Force-retained contrast (%)",
         ylim=(89, 100.5),
     )
     bx.legend(loc="center left", frameon=False)

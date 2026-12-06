@@ -3,12 +3,26 @@
 import csv
 from fractions import Fraction as Q
 from hashlib import sha256
-from math import cos, exp, isclose, log, pi, sqrt
+from math import cos, exp, isclose, log, pi, sin, sqrt
 from pathlib import Path
 
 
 def moments(nodes):
     return tuple(sum(weight * q**j for weight, q in nodes) for j in range(3))
+
+
+def rational_cone_witness(low, high):
+    """Exact box-cone check over Q; returns a witness in B cap C or None."""
+    if any(low[j] > high[j] for j in range(3)):
+        return None
+    m1_star = max(low[1], low[2], Q(0))
+    if high[2] < 0 or m1_star > min(high[0], high[1]) or m1_star**2 > high[0] * high[2]:
+        return None
+    witness = (high[0], m1_star, min(high[2], m1_star))
+    assert all(low[j] <= witness[j] <= high[j] for j in range(3))
+    assert witness[0] >= witness[1] >= witness[2] >= 0
+    assert witness[0] * witness[2] >= witness[1]**2
+    return witness
 
 
 def exact_checks():
@@ -20,11 +34,25 @@ def exact_checks():
     d = a*c-b*b
     e = d/(a+2*b+c)
     assert d == Q(9,625) and e == Q(1,65)
+    gains = (e/2, -e/2, e/2, -e/2)
+    assert max(abs(g) for g in gains) == Q(1,130)
+    assert tuple(gains[j]-gains[j+1] for j in range(3)) == (e, -e, e)
     q = (b+c)/(a+b)
     nearest = moments([((a+b)**2/(a+2*b+c), q)])
     assert q == Q(14,25) and tuple(x-y for x,y in zip(mixed, nearest)) == (e,-e,e)
     biased = (single[0]+Q(1,200), single[1]-Q(1,200), single[2]+Q(1,200))
     assert biased[0]*biased[2]-biased[1]**2 == Q(9,2000)
+
+    # Exact cone intersection check on two-rate (inside cone) vs negative-D (outside cone).
+    eps = Q(1, 200)
+    assert rational_cone_witness([x - eps for x in mixed], [x + eps for x in mixed]) is not None
+    # Rational negative-D triple (2/5, 3/10, 1/10) has D = -1/20 and distance 1/22 > 1/23:
+    neg_triple = (Q(2,5), Q(3,10), Q(1,10))
+    assert neg_triple[0]*neg_triple[2] - neg_triple[1]**2 == Q(-1,20)
+    assert rational_cone_witness([x - Q(1,23) for x in neg_triple],
+                                 [x + Q(1,23) for x in neg_triple]) is None
+    assert rational_cone_witness([x - Q(1,22) for x in neg_triple],
+                                 [x + Q(1,22) for x in neg_triple]) is not None
 
     # Construct a measure for rational moment triples throughout the open strip.
     tested = 0
@@ -38,7 +66,8 @@ def exact_checks():
             assert 0 < x < mean < y < 1 and 0 < p < 1
             assert moments([(p,x),(1-p,y)]) == (1,mean,mean**2+variance)
             tested += 1
-    print(f"Exact one-rate and two-rate designs, calibration margin 1/65, {tested} converse constructions passed.")
+    print(f"Exact one-rate and two-rate designs, calibration margins 1/65 and 1/130, "
+          f"cone witness checks, and {tested} converse constructions passed.")
 
 
 def check_filters():
@@ -65,7 +94,12 @@ def check_filters():
     angles = [cos(pi*(j+3)/6) for j in range(4)]
     a,b,c = [angles[i]-angles[i+1] for i in range(3)]
     assert a>b>c>0 and abs((a*c-b*b)-(sqrt(3)-2)/4)<1e-14
-    print(f"Direct arm-swap quadrature {echo:.6f}, damped oscillator grid and half step, and negative control passed.")
+    # Published Bach et al. (New J. Phys. 2013) slit geometry: 62 nm width, 272 nm spacing.
+    z_pub = pi * 62 / (2 * 272)
+    incoh_pub = (sin(z_pub) / z_pub)**2
+    assert abs(incoh_pub - 0.95799073) < 1e-8
+    print(f"Direct arm-swap quadrature {echo:.6f}, damped oscillator grid and half step, "
+          f"negative control, and published Bach incoherent ratio {incoh_pub:.4f} passed.")
 
 
 def check_image():

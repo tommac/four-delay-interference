@@ -157,10 +157,12 @@ def design_check():
         # negative extremum. n is the total particle count per sign per gap.
         sampled = 2*rng.binomial(n, (1+v)/2, size=(replicates, 2, 4))/n - 1
         _, sampled_det, sampled_se = gap_statistic(sampled, n)
-        rejected = np.mean(sampled_det / sampled_se > norm.ppf(.95))
+        reject_count = int(np.count_nonzero(sampled_det / sampled_se > norm.ppf(.95)))
+        rejected = reject_count / replicates
+        mc_se = np.sqrt(rejected * (1 - rejected) / replicates)
         print(f"{title}: m={m}, D={det:.6f}, ideal SE={se:.6f}, "
               f"median D={np.median(sampled_det):.6f}, empirical SD={sampled_det.std(ddof=1):.6f}, "
-              f"one-sided rejection={rejected:.4f} ({replicates} simulated experiments)")
+              f"one-sided rejection={reject_count}/{replicates} ({rejected:.4f} +/- {mc_se:.4f})")
         # Plot physical log ratios with their arbitrary common vertical offset removed.
         theory = (weights/(1-q)) @ (q[:,None] ** t)
         ax.plot(t, theory-theory[0], color=color, ls=style, lw=1.7, label=title)
